@@ -1,0 +1,8 @@
+# Mantenha a versão do scikit-learn igual à usada no Colab ao exportar os .pkl
+# (confira com: import sklearn; sklearn.__version__)
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+jupyter
