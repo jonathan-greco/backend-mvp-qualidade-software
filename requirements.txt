@@ -1,6 +1,6 @@
 # Mantenha a versão do scikit-learn igual à usada no Colab ao exportar os .pkl
 # (confira com: import sklearn; sklearn.__version__)
-scikit-learn
+scikit-learn==1.10.0
 pandas
 numpy
 matplotlib
