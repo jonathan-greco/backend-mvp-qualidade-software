@@ -52,8 +52,12 @@ backend-mvp-qualidade-software/
 
 ## Como executar
 
-**Google Colab (recomendado):** abra o notebook em `MachineLearning/notebooks/` pelo Colab e use
-*Ambiente de execução > Executar tudo*. O notebook roda do início ao fim sem ajustes.
+**Google Colab (recomendado):**
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonathan-greco/backend-mvp-qualidade-software/blob/main/MachineLearning/notebooks/satellite_risk_classification.ipynb)
+
+Abra o notebook pelo botão acima e use *Ambiente de execução > Executar tudo*. Ele roda do início ao fim
+sem ajustes (cerca de 4 minutos) e grava os artefatos em `/content/MachineLearning`, de onde podem ser
+baixados pelo painel de arquivos.
 
 **Localmente:**
 
@@ -73,3 +77,28 @@ jupyter notebook MachineLearning/notebooks
 5. Otimização de hiperparâmetros (GridSearchCV)
 6. Avaliação e comparação dos modelos no conjunto de teste
 7. Exportação do modelo, do scaler e do pipeline
+8. Simulação com dados não vistos, carregando o pipeline exportado
+
+## Resultados
+
+O melhor modelo, escolhido pela F1-macro na validação cruzada, foi uma **Árvore de Classificação**
+(`max_depth=10`, `min_samples_leaf=30`, atributos numéricos sem escala).
+
+| Métrica | Validação cruzada (treino) | Conjunto de teste |
+| --- | ---: | ---: |
+| F1-macro | 0,480 | 0,469 |
+| Acurácia | 0,742 | 0,736 |
+
+As classes *Moderate* e *High* são bem reconhecidas. *Low* e *Critical* têm precisão alta, mas recall
+baixo. O dataset tem ruído e sobreposição entre classes propositais, o que limita o desempenho.
+
+## Artefatos exportados
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `MachineLearning/pipelines/satellite_risk_pipeline.pkl` | Pipeline completo (pré-processamento + modelo), para uso no back-end |
+| `MachineLearning/models/satellite_risk_classifier.pkl` | Classificador treinado |
+| `MachineLearning/scalers/satellite_risk_preprocessor.pkl` | Pré-processador ajustado (one-hot + scaler) |
+| `MachineLearning/data/*_satellite_risk.csv` | Conjunto de teste (`X_test`, `y_test`, `test_dataset`) |
+
+Os `.pkl` foram gerados com `scikit-learn==1.10.0`; use a mesma versão para carregá-los.
