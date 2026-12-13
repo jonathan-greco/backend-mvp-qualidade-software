@@ -15,7 +15,7 @@ import pytest
 
 from model import (
     CAMINHO_DADOS_TESTE, CAMINHO_MODELO, CAMINHO_PIPELINE, CAMINHO_PREPROCESSADOR,
-    Avaliador, Carregador, Model, Pipeline, PreProcessador,
+    CAMINHOS_PIPELINES_ALGORITMOS, Avaliador, Carregador, Model, Pipeline, PreProcessador,
 )
 
 # ---------------------------------------------------------------------------
@@ -108,3 +108,43 @@ def test_preparar_form_gera_entrada_valida(pipeline_embarcado):
     X_input = PreProcessador().preparar_form(form)
     assert list(X_input.columns) == PreProcessador.ATRIBUTOS
     assert pipeline_embarcado.predict(X_input)[0] in PreProcessador.CLASSES
+
+
+# ---------------------------------------------------------------------------
+# Comparação dos 4 algoritmos estudados no notebook
+# Cada um é avaliado contra os MESMOS requisitos. Os que não os atingem estão
+# marcados como xfail (falha esperada): o teste documenta que esses modelos seriam
+# barrados se alguém tentasse implantá-los. Com strict=True, se um deles passar a
+# atender aos requisitos (por exemplo, após um novo treino), o pytest acusa XPASS
+# como falha, para que a escolha do modelo seja revista.
+# ---------------------------------------------------------------------------
+def requisitos_nao_atendidos(metricas: dict, linha_base: float) -> list:
+    """Lista os requisitos de desempenho que as métricas não atingem."""
+    falhas = []
+    if metricas["acuracia"] < ACURACIA_MINIMA:
+        falhas.append(f"acurácia {metricas['acuracia']:.3f} < {ACURACIA_MINIMA}")
+    if metricas["f1_macro"] < F1_MACRO_MINIMO:
+        falhas.append(f"F1-macro {metricas['f1_macro']:.3f} < {F1_MACRO_MINIMO}")
+    if metricas["acuracia"] - linha_base < GANHO_MINIMO_SOBRE_LINHA_BASE:
+        falhas.append(f"ganho sobre a linha base {metricas['acuracia'] - linha_base:.3f} "
+                      f"< {GANHO_MINIMO_SOBRE_LINHA_BASE}")
+    return falhas
+
+
+def reprovado(motivo: str):
+    return pytest.mark.xfail(strict=True, reason=f"Não atende aos requisitos: {motivo}")
+
+
+@pytest.mark.parametrize("algoritmo", [
+    "CART",
+    pytest.param("KNN", marks=reprovado("acurácia 0,630, F1-macro 0,395 e ganho 0,077")),
+    pytest.param("NB", marks=reprovado("acurácia 0,594, F1-macro 0,426 e ganho 0,041")),
+    pytest.param("SVM", marks=reprovado("F1-macro 0,422")),
+])
+def test_algoritmo_atende_requisitos(algoritmo, dados_teste):
+    X, y = dados_teste
+    pipeline = Pipeline().carrega_pipeline(CAMINHOS_PIPELINES_ALGORITMOS[algoritmo])
+    avaliador = Avaliador()
+
+    falhas = requisitos_nao_atendidos(avaliador.avaliar(pipeline, X, y), avaliador.acuracia_linha_base(y))
+    assert not falhas, f"{algoritmo}: " + "; ".join(falhas)

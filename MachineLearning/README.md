@@ -79,7 +79,7 @@ jupyter notebook MachineLearning/notebooks
 4. Modelagem com KNN, Árvore de Classificação, Naive Bayes e SVM, com validação cruzada
 5. Otimização de hiperparâmetros (GridSearchCV)
 6. Avaliação e comparação dos modelos no conjunto de teste
-7. Exportação do modelo, do scaler e do pipeline
+7. Exportação do modelo, do scaler e do pipeline vencedor, e do melhor pipeline de cada algoritmo
 8. Simulação com dados não vistos, carregando o pipeline exportado
 
 ## Resultados
@@ -92,6 +92,15 @@ O melhor modelo, escolhido pela F1-macro na validação cruzada, foi uma **Árvo
 | F1-macro | 0,480 | 0,469 |
 | Acurácia | 0,742 | 0,736 |
 
+Comparação dos quatro algoritmos otimizados no conjunto de teste:
+
+| Algoritmo | Transformação numérica | F1-macro (CV) | F1-macro (teste) | Acurácia (teste) |
+| --- | --- | ---: | ---: | ---: |
+| Árvore (CART) | original | 0,480 | 0,469 | 0,736 |
+| SVM | padronizada | 0,433 | 0,422 | 0,710 |
+| Naive Bayes | original | 0,426 | 0,426 | 0,594 |
+| KNN | padronizada | 0,393 | 0,395 | 0,630 |
+
 As classes *Moderate* e *High* são bem reconhecidas. *Low* e *Critical* têm precisão alta, mas recall
 baixo. O dataset tem ruído e sobreposição entre classes propositais, o que limita o desempenho.
 
@@ -102,6 +111,9 @@ baixo. O dataset tem ruído e sobreposição entre classes propositais, o que li
 | `MachineLearning/pipelines/satellite_risk_pipeline.pkl` | Pipeline completo (pré-processamento + modelo), para uso no back-end |
 | `MachineLearning/models/satellite_risk_classifier.pkl` | Classificador treinado |
 | `MachineLearning/scalers/satellite_risk_preprocessor.pkl` | Pré-processador ajustado (one-hot + scaler) |
+| `MachineLearning/pipelines/satellite_risk_knn_pipeline.pkl` | Melhor pipeline otimizado do KNN, para comparação nos testes do back-end |
+| `MachineLearning/pipelines/satellite_risk_nb_pipeline.pkl` | Melhor pipeline otimizado do Naive Bayes, para comparação nos testes do back-end |
+| `MachineLearning/pipelines/satellite_risk_svm_pipeline.pkl` | Melhor pipeline otimizado do SVM, para comparação nos testes do back-end |
 | `MachineLearning/data/*_satellite_risk.csv` | Conjunto de teste (`X_test`, `y_test`, `test_dataset`) |
 
 Os `.pkl` foram gerados com `scikit-learn==1.10.0`; use a mesma versão para carregá-los.

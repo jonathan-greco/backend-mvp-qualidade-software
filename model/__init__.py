@@ -30,6 +30,15 @@ CAMINHO_MODELO = PASTA_ML / "models" / "satellite_risk_classifier.pkl"
 CAMINHO_PREPROCESSADOR = PASTA_ML / "scalers" / "satellite_risk_preprocessor.pkl"
 CAMINHO_DADOS_TESTE = PASTA_ML / "data" / "test_dataset_satellite_risk.csv"
 
+# Melhor pipeline de cada algoritmo estudado no notebook, para comparação nos testes.
+# A Árvore de Classificação (CART) foi a vencedora e é o pipeline oficial da API.
+CAMINHOS_PIPELINES_ALGORITMOS = {
+    "CART": PASTA_ML / "pipelines" / "satellite_risk_pipeline.pkl",
+    "KNN": PASTA_ML / "pipelines" / "satellite_risk_knn_pipeline.pkl",
+    "NB": PASTA_ML / "pipelines" / "satellite_risk_nb_pipeline.pkl",
+    "SVM": PASTA_ML / "pipelines" / "satellite_risk_svm_pipeline.pkl",
+}
+
 # Banco de dados SQLite. A variável DATABASE_URL permite usar outro banco (por exemplo, nos testes).
 PASTA_BANCO = RAIZ_PROJETO / "database"
 DATABASE_URL = os.environ.get("DATABASE_URL")

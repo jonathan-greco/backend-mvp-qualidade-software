@@ -69,7 +69,7 @@ A API foi preparada para ser consumida por um front-end em outro projeto:
 
 ```
 backend-mvp-qualidade-software/
-├── MachineLearning/    # projeto de ML: dados, notebook e artefatos .pkl (tem README próprio)
+├── MachineLearning/    # projeto de ML: dados, notebook e artefatos .pkl dos 4 algoritmos (tem README próprio)
 ├── model/              # classes de ML (Carregador, PreProcessador, Model, Pipeline, Avaliador)
 │                       # e do banco (Base, Observacao); configura o SQLite
 ├── schemas/            # schemas pydantic: validação das requisições e documentação OpenAPI
@@ -152,6 +152,24 @@ CAMINHO_PIPELINE=caminho/candidato.pkl pytest tests/test_modelos.py
 
 Exemplo: um SVM sem ajuste de pesos tem acurácia de 0,72 e passaria num teste só de acurácia. Mas ele quase
 não reconhece as classes minoritárias, fica com F1-macro de 0,38 e é barrado.
+
+### Comparação dos 4 algoritmos
+
+O notebook também exporta o melhor pipeline otimizado de cada um dos outros algoritmos (KNN, Naive Bayes e
+SVM), em `MachineLearning/pipelines/`. O teste `test_algoritmo_atende_requisitos` avalia os quatro contra os
+**mesmos limiares**:
+
+| Algoritmo | Arquivo | Acurácia | F1-macro | Ganho sobre a linha base | Resultado |
+| --- | --- | ---: | ---: | ---: | --- |
+| Árvore (CART) | `satellite_risk_pipeline.pkl` | 0,736 | 0,469 | +0,183 | Aprovado (embarcado na API) |
+| SVM | `satellite_risk_svm_pipeline.pkl` | 0,710 | 0,422 | +0,157 | Reprovado (F1-macro) |
+| Naive Bayes | `satellite_risk_nb_pipeline.pkl` | 0,594 | 0,426 | +0,041 | Reprovado (acurácia, F1-macro e ganho) |
+| KNN | `satellite_risk_knn_pipeline.pkl` | 0,630 | 0,395 | +0,077 | Reprovado (acurácia, F1-macro e ganho) |
+
+Os reprovados estão marcados como falha esperada (`xfail`): o `pytest` os mostra como `XFAIL`, o que
+documenta que esses modelos seriam barrados se alguém tentasse implantá-los. Se um deles passar a atender
+aos requisitos depois de um novo treino, o teste acusa falha (`XPASS` estrito), para que a escolha do
+modelo seja revista. Para ver os motivos no resumo, rode `pytest -rxX`.
 
 ## Testes da API
 
