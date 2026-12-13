@@ -12,7 +12,7 @@ O modelo prevê o nível de risco geomagnético de uma observação de telemetri
 (**Low**, **Moderate**, **High** ou **Critical**). Os detalhes do dataset, do treinamento e dos
 resultados estão no [README do Machine Learning](MachineLearning/README.md).
 
-> [!IMPORTANT]
+> [!IMPORTANTE]
 > **Use Python 3.13** (o projeto foi desenvolvido e testado com o **Python 3.13.14**). A versão mínima é a
 > 3.12, exigida pelo `scikit-learn==1.10.0`, que também foi usado para exportar os `.pkl`. Com Python 3.11
 > ou inferior, o `pip install -r requirements.txt` falha. Confira a sua versão com `python --version`.
