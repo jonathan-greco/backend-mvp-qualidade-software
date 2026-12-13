@@ -12,6 +12,11 @@ O modelo prevê o nível de risco geomagnético de uma observação de telemetri
 (**Low**, **Moderate**, **High** ou **Critical**). Os detalhes do dataset, do treinamento e dos
 resultados estão no [README do Machine Learning](MachineLearning/README.md).
 
+> [!IMPORTANT]
+> **Use Python 3.13** (o projeto foi desenvolvido e testado com o **Python 3.13.14**). A versão mínima é a
+> 3.12, exigida pelo `scikit-learn==1.10.0`, que também foi usado para exportar os `.pkl`. Com Python 3.11
+> ou inferior, o `pip install -r requirements.txt` falha. Confira a sua versão com `python --version`.
+
 ## Back-end
 
 A API carrega o pipeline exportado em `MachineLearning/pipelines/satellite_risk_pipeline.pkl`
@@ -19,15 +24,74 @@ A API carrega o pipeline exportado em `MachineLearning/pipelines/satellite_risk_
 observação, devolve a classe prevista em JSON e guarda o resultado num banco SQLite. A API foi
 pensada para ser consumida por um front-end separado.
 
-> **Em construção.** Esta seção será completada a cada etapa: rotas, schemas, banco de dados e testes.
+### Executar a API
+
+Com o ambiente instalado (veja [Instalação](#instalação)), na raiz do repositório:
+
+```bash
+flask --app app run
+```
+
+A API sobe em `http://127.0.0.1:5000`. A documentação interativa (Swagger) fica em
+[`/openapi`](http://127.0.0.1:5000/openapi), e a rota `/` redireciona para ela. O banco SQLite é
+criado automaticamente em `database/observacoes.sqlite3`.
+
+### Rotas
+
+| Método | Rota | O que faz | Respostas |
+| --- | --- | --- | --- |
+| GET | `/` e `/docs` | Redirecionam para a documentação em `/openapi` | 302 |
+| GET | `/opcoes` | Setores orbitais, fases do ciclo solar, níveis de risco e limites numéricos aceitos | 200 |
+| GET | `/observacoes` | Lista as observações classificadas | 200 |
+| POST | `/observacao` | Classifica o risco de uma nova observação e a salva | 200, 409, 422 |
+| GET | `/observacao?identificador=` | Busca uma observação | 200, 404, 422 |
+| DELETE | `/observacao?identificador=` | Remove uma observação | 200, 404, 422 |
+
+Exemplo de corpo do `POST /observacao`:
+
+```json
+{
+  "identificador": "SAT-042-2027-03",
+  "orbital_sector": "South Atlantic Anomaly (SAA)",
+  "solar_cycle_phase": "Rising Activity Phase",
+  "geomagnetic_field_strength_nt": 24000.0,
+  "pole_shift_velocity_km_yr": 37.5,
+  "monthly_satellite_glitches": 6,
+  "gps_signal_deviation_meters": 6.5,
+  "solar_radiation_flux_index": 70.0,
+  "grid_vulnerability_score": 65.0
+}
+```
+
+A resposta repete os campos e acrescenta `id`, `risk_level` (a classe prevista) e `data_insercao`.
+
+### Integração com um front-end
+
+A API foi preparada para ser consumida por um front-end em outro projeto:
+
+- **CORS liberado**, para que uma página em outra porta ou domínio chame a API pelo navegador.
+- **Entrada e saída em JSON**, com os mesmos nomes de campo.
+- **Erros sempre no formato** `{"message": "...", "detalhes": [...]}`. Dados inválidos (categoria fora da
+  lista, número fora dos limites, campo faltando) voltam com status 422 e um item em `detalhes` para cada
+  campo com problema.
+- **`GET /opcoes`** devolve os valores aceitos, para o front-end montar listas de seleção e validar os
+  campos sem repetir essas regras.
 
 ## Estrutura
 
 ```
 backend-mvp-qualidade-software/
-├── MachineLearning/   # projeto de ML: dados, notebook e artefatos .pkl (tem README próprio)
-├── logger.py          # configuração de logs (console e pasta log/)
-├── requirements.txt   # dependências do ML e do back-end
+├── MachineLearning/    # projeto de ML: dados, notebook e artefatos .pkl (tem README próprio)
+├── model/              # classes de ML (Carregador, PreProcessador, Model, Pipeline, Avaliador)
+│                       # e do banco (Base, Observacao); configura o SQLite
+├── schemas/            # schemas pydantic: validação das requisições e documentação OpenAPI
+├── tests/              # testes automatizados (pytest)
+│   └── test_modelos.py # teste de desempenho do modelo
+├── .python-version     # versão do Python do projeto (3.13)
+├── app.py              # API Flask: rotas e carga do pipeline
+├── logger.py           # configuração de logs (console e pasta log/)
+├── pytest.ini          # configuração do pytest
+├── requirements.txt    # dependências do ML e do back-end
 └── README.md
 ```
 
@@ -35,8 +99,8 @@ As pastas `database/` e `log/` são criadas ao executar a API e não vão para o
 
 ## Instalação
 
-É necessário **Python 3.12 ou mais novo**, exigido pelo `scikit-learn==1.10.0`, a mesma versão
-usada para exportar os `.pkl`.
+Requisito: **Python 3.13** (mínimo 3.12), conforme o aviso no início deste README. No Windows, se houver
+mais de uma versão instalada, crie o ambiente com `py -3.13 -m venv .venv`.
 
 ```bash
 python -m venv .venv
@@ -45,3 +109,37 @@ pip install -r requirements.txt
 ```
 
 O mesmo ambiente serve para rodar o notebook localmente e, nas próximas etapas, a API e os testes.
+
+## Teste de desempenho do modelo
+
+O arquivo `tests/test_modelos.py` garante que o modelo embarcado atende aos requisitos de desempenho.
+Ele carrega o pipeline pelo mesmo caminho que a API usa e o avalia no conjunto de teste exportado pelo
+notebook (`MachineLearning/data/test_dataset_satellite_risk.csv`, 3.000 registros nunca usados no treino).
+
+| Métrica | Por que usar | Modelo atual | Limiar |
+| --- | --- | ---: | ---: |
+| Acurácia | Acerto geral | 0,736 | ≥ 0,70 |
+| F1-macro | Dá o mesmo peso às 4 classes; cai se o modelo ignorar as minoritárias (Low e Critical) | 0,469 | ≥ 0,45 |
+| Ganho sobre a linha base | O modelo precisa superar quem sempre responde a classe mais comum (55,3%) | +0,183 | ≥ +0,10 |
+
+Os testes também conferem que o pipeline só prevê as 4 classes esperadas, que o modelo e o
+pré-processador exportados separadamente são coerentes com o pipeline e que uma entrada no formato da
+API é aceita.
+
+```bash
+pytest
+```
+
+**Se o modelo for substituído**, rode o teste antes de implantar. Um modelo que não atinja algum limiar
+faz o teste falhar e não deve ser implantado. Para avaliar um candidato sem trocar o arquivo oficial,
+aponte a variável `CAMINHO_PIPELINE` para ele:
+
+```bash
+# Windows (PowerShell)
+$env:CAMINHO_PIPELINE="C:\caminho\candidato.pkl"; pytest tests/test_modelos.py
+# Linux/macOS
+CAMINHO_PIPELINE=caminho/candidato.pkl pytest tests/test_modelos.py
+```
+
+Exemplo: um SVM sem ajuste de pesos tem acurácia de 0,72 e passaria num teste só de acurácia. Mas ele quase
+não reconhece as classes minoritárias, fica com F1-macro de 0,38 e é barrado.

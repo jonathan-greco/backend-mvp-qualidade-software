@@ -7,7 +7,7 @@ from logging.config import dictConfig
 import logging
 import os
 
-PASTA_LOG = "log"
+PASTA_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "log")
 
 # Cria a pasta de logs, caso ainda não exista
 os.makedirs(PASTA_LOG, exist_ok=True)

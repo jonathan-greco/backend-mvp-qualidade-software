@@ -58,7 +58,11 @@ Abra o notebook pelo botão acima e use *Ambiente de execução > Executar tudo*
 sem ajustes (cerca de 4 minutos) e grava os artefatos em `/content/MachineLearning`, de onde podem ser
 baixados pelo painel de arquivos.
 
-**Localmente** (Python 3.12 ou mais novo), a partir da raiz do repositório:
+**Localmente**, a partir da raiz do repositório:
+
+> [!IMPORTANT]
+> **Use Python 3.13** (testado com o **Python 3.13.14**; mínimo 3.12). O `scikit-learn==1.10.0`, usado para
+> exportar os `.pkl`, não instala em versões inferiores. Confira com `python --version`.
 
 ```bash
 python -m venv .venv

@@ -1,4 +1,3 @@
-# Machine Learning (notebook e carga do modelo)
 scikit-learn==1.10.0
 pandas
 numpy
