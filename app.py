@@ -40,7 +40,6 @@ preprocessador = PreProcessador()
 modelo = Pipeline().carrega_pipeline(CAMINHO_PIPELINE)
 logger.info(f"Pipeline carregado de {CAMINHO_PIPELINE}")
 
-home_tag = Tag(name="Documentação", description="Seleção de documentação: Swagger")
 opcoes_tag = Tag(name="Opções", description="Valores aceitos pela API, para montar formulários")
 observacao_tag = Tag(
     name="Observação",
@@ -48,13 +47,15 @@ observacao_tag = Tag(
 )
 
 
-@app.get("/", tags=[home_tag])
+# Atalhos para a documentação: doc_ui=False os esconde do Swagger,
+# porque não fazem parte das rotas de negócio da API.
+@app.get("/", doc_ui=False)
 def home():
     """Redireciona para a documentação da API."""
     return redirect("/openapi/swagger")
 
 
-@app.get("/docs", tags=[home_tag])
+@app.get("/docs", doc_ui=False)
 def docs():
     """Redireciona para a documentação Swagger em /openapi/swagger."""
     return redirect("/openapi/swagger")

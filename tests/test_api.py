@@ -18,6 +18,12 @@ def test_redireciona_para_documentacao(client, rota):
     assert resposta.location.endswith("/openapi/swagger")
 
 
+def test_atalhos_nao_aparecem_no_swagger(client):
+    rotas_documentadas = client.get("/openapi/openapi.json").get_json()["paths"]
+    assert "/" not in rotas_documentadas
+    assert "/docs" not in rotas_documentadas
+
+
 def test_opcoes_lista_valores_aceitos(client):
     resposta = client.get("/opcoes")
     assert resposta.status_code == 200

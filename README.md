@@ -28,7 +28,7 @@ pensada para ser consumida por um front-end separado.
 
 | Método | Rota | O que faz | Respostas |
 | --- | --- | --- | --- |
-| GET | `/` e `/docs` | Redirecionam para a documentação Swagger em `/openapi/swagger` | 302 |
+| GET | `/` e `/docs` | Atalhos que redirecionam para o Swagger em `/openapi/swagger` (não aparecem no Swagger) | 302 |
 | GET | `/opcoes` | Setores orbitais, fases do ciclo solar, níveis de risco e limites numéricos aceitos | 200 |
 | GET | `/observacoes` | Lista as observações classificadas | 200 |
 | POST | `/observacao` | Classifica o risco de uma nova observação e a salva | 200, 409, 422 |
