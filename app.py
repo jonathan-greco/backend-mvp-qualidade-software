@@ -51,13 +51,13 @@ observacao_tag = Tag(
 @app.get("/", tags=[home_tag])
 def home():
     """Redireciona para a documentação da API."""
-    return redirect("/openapi")
+    return redirect("/openapi/swagger")
 
 
 @app.get("/docs", tags=[home_tag])
 def docs():
-    """Redireciona para /openapi, tela de escolha do estilo de documentação."""
-    return redirect("/openapi")
+    """Redireciona para a documentação Swagger em /openapi/swagger."""
+    return redirect("/openapi/swagger")
 
 
 @app.get("/opcoes", tags=[opcoes_tag], responses={"200": OpcoesSchema})

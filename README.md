@@ -24,23 +24,11 @@ A API carrega o pipeline exportado em `MachineLearning/pipelines/satellite_risk_
 observação, devolve a classe prevista em JSON e guarda o resultado num banco SQLite. A API foi
 pensada para ser consumida por um front-end separado.
 
-### Executar a API
-
-Com o ambiente instalado (veja [Instalação](#instalação)), na raiz do repositório:
-
-```bash
-flask --app app run
-```
-
-A API sobe em `http://127.0.0.1:5000`. A documentação interativa (Swagger) fica em
-[`/openapi`](http://127.0.0.1:5000/openapi), e a rota `/` redireciona para ela. O banco SQLite é
-criado automaticamente em `database/observacoes.sqlite3`.
-
 ### Rotas
 
 | Método | Rota | O que faz | Respostas |
 | --- | --- | --- | --- |
-| GET | `/` e `/docs` | Redirecionam para a documentação em `/openapi` | 302 |
+| GET | `/` e `/docs` | Redirecionam para a documentação Swagger em `/openapi/swagger` | 302 |
 | GET | `/opcoes` | Setores orbitais, fases do ciclo solar, níveis de risco e limites numéricos aceitos | 200 |
 | GET | `/observacoes` | Lista as observações classificadas | 200 |
 | POST | `/observacao` | Classifica o risco de uma nova observação e a salva | 200, 409, 422 |
@@ -86,6 +74,8 @@ backend-mvp-qualidade-software/
 │                       # e do banco (Base, Observacao); configura o SQLite
 ├── schemas/            # schemas pydantic: validação das requisições e documentação OpenAPI
 ├── tests/              # testes automatizados (pytest)
+│   ├── conftest.py     # fixtures: cliente Flask e banco de teste temporário
+│   ├── test_api.py     # testes das rotas da API
 │   └── test_modelos.py # teste de desempenho do modelo
 ├── .python-version     # versão do Python do projeto (3.13)
 ├── app.py              # API Flask: rotas e carga do pipeline
@@ -108,7 +98,26 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-O mesmo ambiente serve para rodar o notebook localmente e, nas próximas etapas, a API e os testes.
+O mesmo ambiente serve para rodar o notebook localmente, a API e os testes.
+
+### Executar a API
+
+Com o ambiente instalado, abra um terminal no diretório localizado o repositório e execute o seguinte comando:
+
+```bash
+flask --app app run
+```
+
+outra forma de executar
+
+```bash
+python -m flask --app app run
+```
+
+A API sobe em [http://127.0.0.1:5000](http://127.0.0.1:5000).
+A documentação com o  Swagger fica em [http://127.0.0.1:5000/openapi/swagger](http://127.0.0.1:5000/openapi/swagger)
+
+O banco SQLite é criado automaticamente em `database/observacoes.sqlite3`.
 
 ## Teste de desempenho do modelo
 
@@ -143,3 +152,28 @@ CAMINHO_PIPELINE=caminho/candidato.pkl pytest tests/test_modelos.py
 
 Exemplo: um SVM sem ajuste de pesos tem acurácia de 0,72 e passaria num teste só de acurácia. Mas ele quase
 não reconhece as classes minoritárias, fica com F1-macro de 0,38 e é barrado.
+
+## Testes da API
+
+O arquivo `tests/test_api.py` testa as rotas com o cliente de teste do Flask, sem precisar subir o servidor.
+Os testes usam um banco SQLite temporário, criado no início e apagado no fim, então o banco real em
+`database/` não é alterado.
+
+| O que é testado | Resultado esperado |
+| --- | --- |
+| `/` e `/docs` | Redirecionam para o Swagger (302) |
+| `GET /opcoes` | Devolve os 7 setores, as 4 fases, as 4 classes e os limites (200) |
+| CORS | Resposta com `Access-Control-Allow-Origin` para outra origem |
+| Cadastro válido | Salva e devolve `risk_level` entre as 4 classes (200) |
+| Predição pela API | Igual à do pipeline para 5 linhas do conjunto de teste |
+| Identificador repetido | 409 |
+| Setor ou fase inexistente, número fora do limite, texto em campo numérico, identificador vazio, campo faltando | 422, com o campo em `detalhes`, sem salvar nada |
+| Busca e remoção | 200 para observação existente e 404 para inexistente |
+
+Para rodar todos os testes (modelo e API) na raiz do repositório:
+
+```bash
+pytest
+```
+
+Para rodar só uma parte: `pytest tests/test_api.py` ou `pytest tests/test_modelos.py`.
