@@ -8,6 +8,11 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
+# Back-end: arquivos gerados ao executar a API
+database/
+log/
+.env
+
 # IDE / SO
 .vscode/
 .idea/

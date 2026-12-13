@@ -1,8 +1,15 @@
-# Mantenha a versão do scikit-learn igual à usada no Colab ao exportar os .pkl
-# (confira com: import sklearn; sklearn.__version__)
+# Machine Learning (notebook e carga do modelo)
 scikit-learn==1.10.0
 pandas
 numpy
 matplotlib
 seaborn
 jupyter
+
+Flask==3.1.3
+Flask-Cors==6.0.5
+flask-openapi3==4.3.2
+flask-openapi3-swagger==5.31.0
+pydantic==2.14.4
+SQLAlchemy==2.1.10
+pytest==9.2.0
