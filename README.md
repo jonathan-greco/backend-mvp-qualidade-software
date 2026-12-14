@@ -100,7 +100,7 @@ pip install -r requirements.txt
 
 O mesmo ambiente serve para rodar o notebook localmente, a API e os testes.
 
-### Executar a API
+### Execução da API
 
 Com o ambiente instalado, abra um terminal no diretório localizado o repositório e execute o seguinte comando:
 

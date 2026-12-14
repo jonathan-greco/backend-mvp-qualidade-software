@@ -76,11 +76,7 @@ def get_observacoes():
         return apresenta_observacoes(observacoes), 200
 
 
-@app.post(
-    "/observacao",
-    tags=[observacao_tag],
-    responses={"200": ObservacaoViewSchema, "400": ErrorSchema, "409": ErrorSchema, "422": ErrorSchema},
-)
+@app.post("/observacao", tags=[observacao_tag], responses={"200": ObservacaoViewSchema, "400": ErrorSchema, "409": ErrorSchema, "422": ErrorSchema})
 def post_observacao(body: ObservacaoSchema):
     """Classifica o nível de risco de uma nova observação e a salva na base.
 
@@ -108,11 +104,7 @@ def post_observacao(body: ObservacaoSchema):
         return apresenta_observacao(observacao), 200
 
 
-@app.get(
-    "/observacao",
-    tags=[observacao_tag],
-    responses={"200": ObservacaoViewSchema, "404": ErrorSchema},
-)
+@app.get( "/observacao", tags=[observacao_tag], responses={"200": ObservacaoViewSchema, "404": ErrorSchema})
 def get_observacao(query: ObservacaoBuscaSchema):
     """Busca uma observação pelo identificador."""
     with Session() as session:
@@ -123,11 +115,7 @@ def get_observacao(query: ObservacaoBuscaSchema):
         return apresenta_observacao(observacao), 200
 
 
-@app.delete(
-    "/observacao",
-    tags=[observacao_tag],
-    responses={"200": MensagemSchema, "404": ErrorSchema},
-)
+@app.delete("/observacao", tags=[observacao_tag], responses={"200": MensagemSchema, "404": ErrorSchema})
 def delete_observacao(query: ObservacaoBuscaSchema):
     """Remove uma observação pelo identificador."""
     with Session() as session:

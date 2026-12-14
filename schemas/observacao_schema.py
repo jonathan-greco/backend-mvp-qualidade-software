@@ -41,30 +41,20 @@ NivelRisco = Literal[NIVEIS_RISCO]
 
 def _faixa(campo: str, exemplo, descricao: str):
     minimo, maximo = LIMITES[campo]
-    return Field(ge=minimo, le=maximo, examples=[exemplo],
-                 description=f"{descricao} (entre {minimo} e {maximo})")
+    return Field(ge=minimo, le=maximo, examples=[exemplo], description=f"{descricao} (entre {minimo} e {maximo})")
 
 
 class ObservacaoSchema(BaseModel):
     """Dados de uma nova observação a ser classificada."""
-    identificador: str = Field(min_length=1, max_length=50, examples=["SAT-042-2027-03"],
-                               description="Identificador único da observação")
-    orbital_sector: SetorOrbital = Field(examples=["South Atlantic Anomaly (SAA)"],
-                                         description="Setor orbital")
-    solar_cycle_phase: FaseCicloSolar = Field(examples=["Rising Activity Phase"],
-                                              description="Fase do ciclo solar")
-    geomagnetic_field_strength_nt: float = _faixa(
-        "geomagnetic_field_strength_nt", 24000.0, "Intensidade do campo geomagnético, em nT")
-    pole_shift_velocity_km_yr: float = _faixa(
-        "pole_shift_velocity_km_yr", 37.5, "Velocidade de deslocamento do polo, em km/ano")
-    monthly_satellite_glitches: int = _faixa(
-        "monthly_satellite_glitches", 6, "Falhas de satélite no mês")
-    gps_signal_deviation_meters: float = _faixa(
-        "gps_signal_deviation_meters", 6.5, "Desvio do sinal de GPS, em metros")
-    solar_radiation_flux_index: float = _faixa(
-        "solar_radiation_flux_index", 70.0, "Índice de fluxo de radiação solar")
-    grid_vulnerability_score: float = _faixa(
-        "grid_vulnerability_score", 65.0, "Índice de vulnerabilidade da rede")
+    identificador: str = Field(min_length=1, max_length=50, examples=["SAT-042-2027-03"], description="Identificador único da observação")
+    orbital_sector: SetorOrbital = Field(examples=["South Atlantic Anomaly (SAA)"], description="Setor orbital")
+    solar_cycle_phase: FaseCicloSolar = Field(examples=["Rising Activity Phase"], description="Fase do ciclo solar")
+    geomagnetic_field_strength_nt: float = _faixa("geomagnetic_field_strength_nt", 24000.0, "Intensidade do campo geomagnético, em nT")
+    pole_shift_velocity_km_yr: float = _faixa("pole_shift_velocity_km_yr", 37.5, "Velocidade de deslocamento do polo, em km/ano")
+    monthly_satellite_glitches: int = _faixa("monthly_satellite_glitches", 6, "Falhas de satélite no mês")
+    gps_signal_deviation_meters: float = _faixa("gps_signal_deviation_meters", 6.5, "Desvio do sinal de GPS, em metros")
+    solar_radiation_flux_index: float = _faixa("solar_radiation_flux_index", 70.0, "Índice de fluxo de radiação solar")
+    grid_vulnerability_score: float = _faixa("grid_vulnerability_score", 65.0, "Índice de vulnerabilidade da rede")
 
 
 class ObservacaoViewSchema(ObservacaoSchema):
@@ -81,8 +71,7 @@ class ListagemObservacoesSchema(BaseModel):
 
 class ObservacaoBuscaSchema(BaseModel):
     """Busca (ou remoção) de uma observação pelo identificador."""
-    identificador: str = Field(min_length=1, max_length=50,
-                               json_schema_extra={"example": "SAT-042-2027-03"})
+    identificador: str = Field(min_length=1, max_length=50, json_schema_extra={"example": "SAT-042-2027-03"})
 
 
 class FaixaNumericaSchema(BaseModel):

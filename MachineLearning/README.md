@@ -55,7 +55,7 @@ As dependências ficam no `requirements.txt` da raiz do repositório, compartilh
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonathan-greco/backend-mvp-qualidade-software/blob/main/MachineLearning/notebooks/satellite_risk_classification.ipynb)
 
 Abra o notebook pelo botão acima e use *Ambiente de execução > Executar tudo*. Ele roda do início ao fim
-sem ajustes (cerca de 4 minutos) e grava os artefatos em `/content/MachineLearning`, de onde podem ser
+sem ajustes (cerca de 2 minutos) e grava os artefatos em `/content/MachineLearning`, de onde podem ser
 baixados pelo painel de arquivos.
 
 **Localmente**, a partir da raiz do repositório:
