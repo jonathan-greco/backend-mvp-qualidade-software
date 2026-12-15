@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from model.observacao import Observacao
 
-# Valores aceitos, iguais aos do dataset de treino
+# Valores aceitos iguais aos do dataset de treino
 SETORES_ORBITAIS = (
     "Antarctic High-Radiation Zone",
     "Arctic High-Latitude Auroral Oval",
@@ -23,8 +23,7 @@ FASES_CICLO_SOLAR = (
 )
 NIVEIS_RISCO = ("Low", "Moderate", "High", "Critical")
 
-# Limites numéricos: um pouco além do mínimo e do máximo vistos no dataset,
-# para não recusar valores plausíveis.
+# Limites numéricos: um pouco além do mínimo e do máximo vistos no dataset para não recusar valores plausíveis.
 LIMITES = {
     "geomagnetic_field_strength_nt": (20000, 55000),
     "pole_shift_velocity_km_yr": (25, 50),
