@@ -1,4 +1,4 @@
-# Satellite Geomagnetic Risk – Classificação de Risco com Machine Learning
+# Modelo Classificação de Risco com Machine Learning
 
 Projeto de Machine Learning do MVP da Pós-Graduação em Engenharia de Software (PUC-Rio). Esta pasta
 reúne o processo de criação de um modelo de classificação em Python com Scikit-Learn. O back-end que
@@ -117,3 +117,9 @@ baixo. O dataset tem ruído e sobreposição entre classes propositais, o que li
 | `MachineLearning/data/*_satellite_risk.csv` | Conjunto de teste (`X_test`, `y_test`, `test_dataset`) |
 
 Os `.pkl` foram gerados com `scikit-learn==1.10.0`; use a mesma versão para carregá-los.
+
+## Autor
+
+* Jonathan Greco Leite [@jonathan-greco](https://www.github.com/jonathan-greco)
+
+Repositório do projeto MVP da disciplina de Qualidade de Software (Back-End e Machine Learning) de Pós-graduação de Engenharia de Software, em 2026, da PUC-Rio.

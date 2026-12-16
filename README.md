@@ -1,4 +1,4 @@
-# Satellite Geomagnetic Risk – API de Classificação de Risco
+# API Telemetria Geomagnética de Classificação de Riscos com Machine Learning
 
 MVP da Pós-Graduação em Engenharia de Software (PUC-Rio). Este repositório reúne dois projetos que
 trabalham juntos:
@@ -195,3 +195,9 @@ pytest
 ```
 
 Para rodar só uma parte: `pytest tests/test_api.py` ou `pytest tests/test_modelos.py`.
+
+## Autor
+
+* Jonathan Greco Leite [@jonathan-greco](https://www.github.com/jonathan-greco)
+
+Repositório do projeto MVP da disciplina de Qualidade de Software (Back-End e Machine Learning) de Pós-graduação de Engenharia de Software, em 2026, da PUC-Rio.
