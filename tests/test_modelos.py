@@ -112,7 +112,7 @@ def test_preparar_form_gera_entrada_valida(pipeline_embarcado):
 
 # ---------------------------------------------------------------------------
 # Comparação dos 4 algoritmos estudados no notebook
-# Cada um é avaliado contra os MESMOS requisitos. Os que não os atingem estão
+# Cada um é avaliado contra os mesmos requisitos. Os que não os atingem estão
 # marcados como xfail (falha esperada): o teste documenta que esses modelos seriam
 # barrados se alguém tentasse implantá-los. Com strict=True, se um deles passar a
 # atender aos requisitos (por exemplo, após um novo treino), o pytest acusa XPASS

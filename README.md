@@ -32,7 +32,6 @@ pensada para ser consumida por um front-end separado.
 | GET | `/opcoes` | Setores orbitais, fases do ciclo solar, níveis de risco e limites numéricos aceitos | 200 |
 | GET | `/observacoes` | Lista as observações classificadas | 200 |
 | POST | `/observacao` | Classifica o risco de uma nova observação e a salva | 200, 409, 422 |
-| GET | `/observacao?identificador=` | Busca uma observação | 200, 404, 422 |
 | DELETE | `/observacao?identificador=` | Remove uma observação | 200, 404, 422 |
 
 Exemplo de corpo do `POST /observacao`:
@@ -137,6 +136,12 @@ API é aceita.
 
 ```bash
 pytest
+```
+
+Ou tente um comando de segurança
+
+```
+python -m pytest
 ```
 
 **Se o modelo for substituído**, rode o teste antes de implantar. Um modelo que não atinja algum limiar
