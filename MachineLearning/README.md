@@ -1,8 +1,7 @@
 # Modelo Classificação de Risco com Machine Learning
 
 Projeto de Machine Learning do MVP da Pós-Graduação em Engenharia de Software (PUC-Rio). Esta pasta
-reúne o processo de criação de um modelo de classificação em Python com Scikit-Learn. O back-end que
-carrega o modelo exportado fica na raiz do repositório; veja o [README principal](../README.md).
+reúne o processo de criação de um modelo de classificação em Python com Scikit-Learn.
 
 ## Problema
 
