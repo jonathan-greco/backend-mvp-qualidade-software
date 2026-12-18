@@ -28,7 +28,7 @@ info = Info(title="API de Risco Geomagnético de Satélites", version="1.0.0")
 app = OpenAPI(__name__, info=info, validation_error_callback=resposta_erro_validacao)
 app.json.ensure_ascii = False  # acentos legíveis no JSON
 app.json.sort_keys = False     # mantém a ordem dos campos dos schemas
-CORS(app) 
+CORS(app)
 
 # O pipeline (pré-processamento + modelo) é carregado uma única vez, quando a API sobe
 preprocessador = PreProcessador()
@@ -42,7 +42,8 @@ observacao_tag = Tag(
 )
 
 
-# Atalhos para a documentação: doc_ui=False os esconde do Swagger
+# Atalhos para a documentação: doc_ui=False os esconde do Swagger,
+# porque não fazem parte das rotas de negócio da API.
 @app.get("/", doc_ui=False)
 def home():
     """Redireciona para a documentação da API."""
@@ -124,4 +125,4 @@ def delete_observacao(query: ObservacaoBuscaSchema):
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(debug=True)
