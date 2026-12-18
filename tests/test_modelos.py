@@ -18,11 +18,11 @@ from model import (
     CAMINHOS_PIPELINES_ALGORITMOS, Avaliador, Carregador, Model, Pipeline, PreProcessador,
 )
 
-# ---------------------------------------------------------------------------
 # Requisitos de desempenho (limiares)
 # Valores do modelo atual no conjunto de teste: acurácia 0,736 | F1-macro 0,469 |
 # linha base (sempre "Moderate") 0,553. Os limiares deixam uma pequena margem.
-# ---------------------------------------------------------------------------
+
+
 # Acerto geral mínimo.
 ACURACIA_MINIMA = 0.70
 # As classes são desbalanceadas: o F1-macro dá o mesmo peso às 4 classes e cai se
@@ -110,14 +110,6 @@ def test_preparar_form_gera_entrada_valida(pipeline_embarcado):
     assert pipeline_embarcado.predict(X_input)[0] in PreProcessador.CLASSES
 
 
-# ---------------------------------------------------------------------------
-# Comparação dos 4 algoritmos estudados no notebook
-# Cada um é avaliado contra os mesmos requisitos. Os que não os atingem estão
-# marcados como xfail (falha esperada): o teste documenta que esses modelos seriam
-# barrados se alguém tentasse implantá-los. Com strict=True, se um deles passar a
-# atender aos requisitos (por exemplo, após um novo treino), o pytest acusa XPASS
-# como falha, para que a escolha do modelo seja revista.
-# ---------------------------------------------------------------------------
 def requisitos_nao_atendidos(metricas: dict, linha_base: float) -> list:
     """Lista os requisitos de desempenho que as métricas não atingem."""
     falhas = []

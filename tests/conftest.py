@@ -13,8 +13,8 @@ import pytest
 PASTA_BANCO_TESTE = tempfile.mkdtemp(prefix="banco_teste_")
 os.environ["DATABASE_URL"] = f"sqlite:///{os.path.join(PASTA_BANCO_TESTE, 'teste.sqlite3')}"
 
-from app import app as aplicacao  # noqa: E402  (import depois de definir DATABASE_URL)
-from model import Observacao, Session, engine  # noqa: E402
+from app import app as aplicacao  
+from model import Observacao, Session, engine
 
 
 @pytest.fixture(scope="session", autouse=True)

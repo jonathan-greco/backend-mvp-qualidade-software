@@ -1,8 +1,3 @@
-"""API de classificação de risco geomagnético de satélites.
-
-Executar: flask --app app run   (ou: python app.py)
-Documentação: http://127.0.0.1:5000/openapi
-"""
 import json
 
 from flask import jsonify, make_response, redirect
@@ -33,7 +28,7 @@ info = Info(title="API de Risco Geomagnético de Satélites", version="1.0.0")
 app = OpenAPI(__name__, info=info, validation_error_callback=resposta_erro_validacao)
 app.json.ensure_ascii = False  # acentos legíveis no JSON
 app.json.sort_keys = False     # mantém a ordem dos campos dos schemas
-CORS(app)  # permite que um front-end separado (outra origem) consuma a API
+CORS(app) 
 
 # O pipeline (pré-processamento + modelo) é carregado uma única vez, quando a API sobe
 preprocessador = PreProcessador()
@@ -47,8 +42,7 @@ observacao_tag = Tag(
 )
 
 
-# Atalhos para a documentação: doc_ui=False os esconde do Swagger,
-# porque não fazem parte das rotas de negócio da API.
+# Atalhos para a documentação: doc_ui=False os esconde do Swagger
 @app.get("/", doc_ui=False)
 def home():
     """Redireciona para a documentação da API."""
@@ -130,4 +124,4 @@ def delete_observacao(query: ObservacaoBuscaSchema):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)

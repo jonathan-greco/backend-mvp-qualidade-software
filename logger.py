@@ -1,8 +1,3 @@
-"""Configuração de logs da API.
-
-Os logs vão para o console e para arquivos rotativos na pasta log/,
-que é criada automaticamente e fica fora do controle de versão.
-"""
 from logging.config import dictConfig
 import logging
 import os

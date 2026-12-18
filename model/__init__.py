@@ -1,8 +1,3 @@
-"""Pacote model: classes de Machine Learning e do banco de dados.
-
-Os caminhos dos artefatos ficam aqui, num único lugar, para que a API e os testes
-usem exatamente os mesmos arquivos.
-"""
 import os
 from pathlib import Path
 
@@ -17,12 +12,9 @@ from model.modelo import Model
 from model.pipeline import Pipeline
 from model.avaliador import Avaliador
 
-# Raiz do repositório (pasta acima de model/), para funcionar de qualquer diretório
 RAIZ_PROJETO = Path(__file__).resolve().parent.parent
 PASTA_ML = RAIZ_PROJETO / "MachineLearning"
 
-# Pipeline embarcado na API. A variável de ambiente CAMINHO_PIPELINE permite avaliar
-# um modelo candidato com o teste de desempenho ANTES de substituir o arquivo oficial.
 CAMINHO_PIPELINE = Path(os.environ.get(
     "CAMINHO_PIPELINE", PASTA_ML / "pipelines" / "satellite_risk_pipeline.pkl"
 ))
@@ -39,7 +31,6 @@ CAMINHOS_PIPELINES_ALGORITMOS = {
     "SVM": PASTA_ML / "pipelines" / "satellite_risk_svm_pipeline.pkl",
 }
 
-# Banco de dados SQLite. A variável DATABASE_URL permite usar outro banco (por exemplo, nos testes).
 PASTA_BANCO = RAIZ_PROJETO / "database"
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if DATABASE_URL is None:

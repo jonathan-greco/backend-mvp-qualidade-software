@@ -9,8 +9,6 @@ from model import CAMINHO_DADOS_TESTE, Carregador, PreProcessador
 from schemas.observacao_schema import FASES_CICLO_SOLAR, SETORES_ORBITAIS
 
 
-# --- Documentação e opções -------------------------------------------------
-
 @pytest.mark.parametrize("rota", ["/", "/docs"])
 def test_redireciona_para_documentacao(client, rota):
     resposta = client.get(rota)
@@ -38,8 +36,6 @@ def test_cors_liberado_para_front_end(client):
     resposta = client.get("/observacoes", headers={"Origin": "http://localhost:3000"})
     assert resposta.headers.get("Access-Control-Allow-Origin") in ("*", "http://localhost:3000")
 
-
-# --- Cadastro e predição ---------------------------------------------------
 
 def test_lista_vazia(client):
     resposta = client.get("/observacoes")
@@ -89,8 +85,6 @@ def test_lista_observacoes_cadastradas(client, observacao_valida):
     assert identificadores == ["SAT-TESTE-001", "SAT-TESTE-002"]
 
 
-# --- Validação dos dados de entrada (422) ----------------------------------
-
 @pytest.mark.parametrize("alteracao, campo_com_erro", [
     ({"orbital_sector": "Órbita de Marte"}, "orbital_sector"),
     ({"solar_cycle_phase": "Fase inexistente"}, "solar_cycle_phase"),
@@ -118,8 +112,6 @@ def test_dado_invalido_nao_e_salvo(client, observacao_valida):
     client.post("/observacao", json={**observacao_valida, "grid_vulnerability_score": 150})
     assert client.get("/observacoes").get_json() == {"observacoes": []}
 
-
-# --- Busca e remoção -------------------------------------------------------
 
 def test_busca_observacao_existente(client, observacao_valida):
     client.post("/observacao", json=observacao_valida)
