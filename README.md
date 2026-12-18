@@ -93,7 +93,13 @@ mais de uma versão instalada, crie o ambiente com `py -3.13 -m venv .venv`.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate        # Windows  (Linux/macOS: source .venv/bin/activate)
+```
+
+```bash
+.venv\Scripts\activate  # Windows  
+```
+
+```bash
 pip install -r requirements.txt
 ```
 
@@ -140,7 +146,7 @@ pytest
 
 Ou tente um comando de segurança
 
-```
+```bash
 python -m pytest
 ```
 
@@ -197,6 +203,12 @@ Para rodar todos os testes (modelo e API) na raiz do repositório:
 
 ```bash
 pytest
+```
+
+ou
+
+```
+python -m pytest
 ```
 
 Para rodar só uma parte: `pytest tests/test_api.py` ou `pytest tests/test_modelos.py`.
